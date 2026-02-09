@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { loadProgress, loadStats, updateWordProgress, addExperience, EXP_REWARDS } from '../utils/storage';
-import { getDueWords, calculateNextReview, WordProgress } from '../utils/spacedRepetition';
+import { loadProgress, updateWordProgress, addExperience, EXP_REWARDS } from '../utils/storage';
+import { getDueWords, calculateNextReview, type WordProgress } from '../utils/spacedRepetition';
 import { getWordById } from '../data/words';
-import { speakWord, speakSentence, initSpeech } from '../utils/speech';
-import { Word } from '../types';
+import { speakWord, initSpeech } from '../utils/speech';
+import type { Word } from '../types';
 
 interface ReviewPageProps {
   onBack: () => void;
@@ -70,12 +70,6 @@ export default function ReviewPage({ onBack }: ReviewPageProps) {
     }
   };
 
-  const handleSpeakExample = () => {
-    if (currentWord) {
-      speakSentence(currentWord.example);
-    }
-  };
-
   if (dueWords.length === 0) {
     return (
       <div className="max-w-md mx-auto px-4 py-8 text-center">
@@ -118,8 +112,6 @@ export default function ReviewPage({ onBack }: ReviewPageProps) {
   }
 
   if (!currentWord) return null;
-
-  const progress = dueWords[currentIndex];
 
   return (
     <div className="max-w-md mx-auto px-4 py-6">

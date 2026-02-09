@@ -1,29 +1,28 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { loadStats, loadProgress, loadSessions, loadUnlockedAchievements, ACHIEVEMENTS } from '../utils/storage';
 import { calculateProgressStats } from '../utils/spacedRepetition';
-import { wordDatabase } from '../data/words';
-import { UserStats, WordProgress } from '../types';
+import type { UserStats } from '../types';
 
 interface StatsPageProps {
   onBack: () => void;
 }
 
 export default function StatsPage({ onBack }: StatsPageProps) {
-  const [stats, setStats] = useState<UserStats>(loadStats());
-  const [progress, setProgress] = useState(loadProgress());
-  const [sessions, setSessions] = useState(loadSessions());
-  const [unlockedAchievements, setUnlockedAchievements] = useState(loadUnlockedAchievements());
+  const [stats] = useState<UserStats>(loadStats());
+  const [progress] = useState(loadProgress());
+  const [sessions] = useState(loadSessions());
+  const [unlockedAchievements] = useState(loadUnlockedAchievements());
   const [activeTab, setActiveTab] = useState<'overview' | 'achievements' | 'history'>('overview');
 
   const progressStats = calculateProgressStats(progress);
   const expPercentage = (stats.exp / stats.expToNextLevel) * 100;
 
   // 计算本周学习情况
-  const weekData = Array.from({ length: 7 }, (_, i) => {
-    const date = new Date();
-    date.setDate(date.getDate() - (6 - i));
-    return date.toISOString().split('T')[0];
-  });
+  // const weekData = Array.from({ length: 7 }, (_, i) => {
+  //   const date = new Date();
+  //   date.setDate(date.getDate() - (6 - i));
+  //   return date.toISOString().split('T')[0];
+  // });
 
   return (
     <div className="max-w-md mx-auto px-4 py-6">

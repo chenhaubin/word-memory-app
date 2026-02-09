@@ -1,4 +1,4 @@
-import { WordProgress, UserStats, StudySession } from '../types';
+import type { WordProgress, UserStats, StudySession } from '../types';
 
 const STORAGE_KEYS = {
   PROGRESS: 'wordMemory_progress',
@@ -125,21 +125,21 @@ export const ACHIEVEMENTS: Achievement[] = [
     title: '初学者',
     description: '学习第一个单词',
     icon: '🌱',
-    condition: (s, p) => p.length >= 1,
+    condition: (_s, p) => p.length >= 1,
   },
   {
     id: 'ten_words',
     title: '小小学者',
     description: '学习10个单词',
     icon: '📚',
-    condition: (s, p) => p.length >= 10,
+    condition: (_s, p) => p.length >= 10,
   },
   {
     id: 'fifty_words',
     title: '单词达人',
     description: '学习50个单词',
     icon: '🏆',
-    condition: (s, p) => p.length >= 50,
+    condition: (_s, p) => p.length >= 50,
   },
   {
     id: 'three_day_streak',

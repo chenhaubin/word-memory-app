@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { loadStats, loadProgress, addExperience, EXP_REWARDS, updateStreak, checkAchievements } from '../utils/storage';
+import { loadStats, loadProgress, addExperience, updateStreak, checkAchievements } from '../utils/storage';
 import { getDueWords, calculateProgressStats } from '../utils/spacedRepetition';
 import { wordDatabase } from '../data/words';
-import { UserStats, WordProgress } from '../types';
+import type { UserStats } from '../types';
 
 interface HomePageProps {
   onStartStudy: () => void;

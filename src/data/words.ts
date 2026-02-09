@@ -1,4 +1,4 @@
-import { Word } from '../types';
+import type { Word } from '../types';
 
 export const wordDatabase: Word[] = [
   // 动物类

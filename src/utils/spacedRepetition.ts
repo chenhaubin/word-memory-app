@@ -1,4 +1,6 @@
-import { WordProgress } from '../types';
+import type { WordProgress } from '../types';
+
+export type { WordProgress };
 
 /**
  * 简化的SM-2间隔重复算法

@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { wordDatabase, categories } from '../data/words';
-import { Word } from '../types';
+import type { Word } from '../types';
 import { speakWord, speakSentence, initSpeech } from '../utils/speech';
-import { createNewProgress, updateWordProgress } from '../utils/storage';
-import { addExperience, EXP_REWARDS } from '../utils/storage';
+import { updateWordProgress, addExperience, EXP_REWARDS } from '../utils/storage';
+import { createNewProgress } from '../utils/spacedRepetition';
 
 interface StudyPageProps {
   onBack: () => void;
