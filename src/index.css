@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-kid-blue hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-2xl 
+           transform transition-all duration-200 hover:scale-105 active:scale-95
+           shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-success {
+    @apply bg-kid-green hover:bg-green-500 text-white font-bold py-3 px-6 rounded-2xl 
+           transform transition-all duration-200 hover:scale-105 active:scale-95
+           shadow-lg hover:shadow-xl;
+  }
+  
+  .card {
+    @apply bg-white rounded-3xl shadow-xl p-6 transform transition-all duration-300;
+  }
+  
+  .word-card {
+    @apply bg-gradient-to-br from-white to-blue-50 rounded-3xl shadow-lg p-8 
+           transform transition-all duration-300 hover:scale-[1.02] cursor-pointer;
+  }
+}
